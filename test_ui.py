@@ -23,6 +23,12 @@ with sync_playwright() as runtime:
     query("#file").set_input_files(dict(name="bad.csv",mimeType="text/csv",buffer=b"bad"))
     page.wait_for_function("document.querySelector('#status').textContent.includes('Check')")
     assert query("progress").count() == 3
+    query("#file").set_input_files(dict(name="bad.csv", mimeType="text/csv",
+        buffer=b"product,quantity,price,unit_cost\n\xff,1,1,1"))
+    page.wait_for_function("document.querySelector('#status').textContent.includes('UTF-8')")
+    assert query("strong").first.inner_text() == "60.00"
+    query("#file").set_input_files("sample.csv")
+    page.wait_for_function("document.querySelector('strong').textContent === '162.00'")
     assert not errors, errors
     browser.close()
     print('Browser scenario passed')

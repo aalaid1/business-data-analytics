@@ -21,7 +21,7 @@ Use unique headers product, quantity (up to eight digits), price and unit_cost (
 
 ## Walkthrough
 
-Start `python server.py` and open http://127.0.0.1:8000. Select Writing to see $60.00 in sales. Upload a UTF-8 CSV under 950 KB or export JSON. The interface sends the selected records to the local Python process. The request limit is 1 MB after JSON encoding. Each chart scales to its own peak.
+Start `python server.py` and open http://127.0.0.1:8000. Select Writing to see $60.00 in sales. Upload a UTF-8 CSV under 950 KB or export JSON. The interface sends the entire CSV to the local Python process. Filtering happens in the Python process. The request limit is 1 MB after JSON encoding. Each chart scales to its own peak.
 
 ## Verification
 

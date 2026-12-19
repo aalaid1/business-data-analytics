@@ -37,13 +37,26 @@ get("export").onclick = () => {
 };
 
 let csv;
+let selected = "";
 async function refresh(file) {
+  // Only one request may change the displayed report at a time.
+  const controls = [get("category"), get("file"), get("export")];
+  for (const control of controls) control.disabled = true;
   const category = file ? "" : get("category").value;
   try {
     if (file && file.size > 950000) throw Error("Choose a CSV under 950 KB.");
-    const source = file ? await file.text() : csv;
+    let source = csv;
+    if (file) {
+      const bytes = await file.arrayBuffer();
+      try {
+        source = new TextDecoder("utf-8", {fatal: true}).decode(bytes);
+      } catch {
+        throw Error("Choose a UTF-8 CSV.");
+      }
+    }
     const next = await request({csv:source, category});
     csv = source;
+    selected = category;
     report = next;
     get("category").replaceChildren();
     add(get("category"),"option","All categories").value = "";
@@ -65,7 +78,11 @@ async function refresh(file) {
     }
     get("status").textContent = report.units+" units · revenue by group";
   } catch (error) {
-    get("status").textContent = error.message+" Previous results retained.";
+    get("category").value = selected;
+    get("status").textContent = error.message + (report ? " Previous results retained." : "");
+  } finally {
+    for (const control of controls) control.disabled = false;
+    if (file) get("file").value = "";
   }
 }
 get("category").onchange = () => refresh();
