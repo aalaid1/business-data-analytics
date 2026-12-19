@@ -1,6 +1,6 @@
 # Business Data Analytics
 
-Analyze CSV sales in Python with exact decimal margins, a category filter and monthly revenue charts.
+Analyze CSV sales in Python with decimal calculations and rounded margins, a category filter and monthly revenue charts.
 
 Compare fictional stationery sales by product, category and calendar month. `analytics.py` separates strict CSV input from a streaming Decimal summary and JSON output. Gross margin divides revenue less direct cost by revenue.
 
@@ -35,7 +35,7 @@ python -m unittest discover -s tests && node --check app.js && python test_ui.py
 
 Keep sales files and reports local. Use one currency. Missing months are omitted and zero revenue yields a null margin. Gross profit excludes overhead. Future work could handle returns.
 
-Private portfolio. No license is granted.
+No license is granted.
 
 ## Academic context
 
